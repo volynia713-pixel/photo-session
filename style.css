@@ -1,0 +1,483 @@
+/* 🎨 UI SYSTEM (VARIABLES) */
+:root {
+    --bg-main: #F8F6F2;
+    --bg-soft: #F1ECE6;
+    --text-main: #1C1C1C;
+    --text-secondary: #6E6A67;
+    --accent: #D8CFC4;
+    --white: #FFFFFF;
+    
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Inter', sans-serif;
+}
+
+/* GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+p, li, button {
+    font-family: var(--font-sans);
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 🪟 PLACEHOLDERS (Теперь для IMG) */
+.placeholder {
+    border-radius: 12px;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover; /* Картинка заполняет контейнер без искажений */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04); /* Мягкая тень как в ТЗ */
+}
+
+/* 🔘 BUTTONS */
+.cta-btn {
+    background-color: var(--text-main);
+    color: var(--white);
+    border: none;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 300px;
+}
+
+/* 📐 SECTIONS SPACING */
+.section-spacing {
+    padding: 70px 0;
+}
+
+/* ============================================
+   📱 MOBILE STYLES (Default - до 1023px)
+   ============================================ */
+
+/* HERO BLOCK - MOBILE */
+.hero-container {
+    position: relative;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 60px;
+}
+
+.hero-content {
+    width: 100%;
+    z-index: 2;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 18px;
+    margin-bottom: 24px;
+}
+
+.pain-list {
+    list-style: none;
+    margin-bottom: 32px;
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.pain-list li {
+    margin-bottom: 8px;
+}
+
+/* КОЛЛАЖ - ПОКАЗЫВАЕМ НА МОБИЛЬНОМ */
+.collage-bg {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 350px;
+    margin-top: 40px;
+}
+
+.ph-1, .ph-2, .ph-3 {
+    position: absolute;
+    width: 55%;
+    aspect-ratio: 3/4;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    border-radius: 12px;
+}
+
+/* Немного разбросаем карточки, чтобы не липли */
+.ph-1 { 
+    top: 0; 
+    left: 50%; 
+    transform: translateX(-50%);
+    z-index: 1; 
+}
+
+.ph-2 { 
+    top: 15%; 
+    left: 5%; /* Чуть левее */
+    width: 50%;
+    z-index: 2; 
+}
+
+.ph-3 { 
+    bottom: 0; 
+    right: 5%; /* Чуть правее */
+    width: 45%;
+    z-index: 3; 
+}
+
+/* ✨ TURNING POINT */
+.center-text {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.turning-point h2 {
+    font-size: 28px;
+    margin-bottom: 24px;
+}
+
+/* 🌿 PROCESS - MOBILE */
+.process-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.process-text {
+    text-align: center;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.process-text p {
+    margin-bottom: 12px;
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.process-text .accent-text {
+    color: var(--text-main);
+    font-family: var(--font-serif);
+    font-size: 18px;
+    margin-top: 24px;
+}
+
+.process-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 320px;
+}
+
+.ph-card-1, .ph-card-2, .ph-card-3 {
+    aspect-ratio: 3/4;
+}
+
+/* 💫 RESULT */
+.result .container {
+    text-align: center;
+}
+
+.result h2 {
+    font-size: 28px;
+    margin-bottom: 32px;
+}
+
+.ph-large {
+    aspect-ratio: 4/5;
+    max-width: 350px;
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* 🖼️ GALLERY (MASONRY) - MOBILE */
+.masonry {
+    column-count: 1;
+    column-gap: 16px;
+}
+
+.masonry .placeholder {
+    margin-bottom: 16px;
+    break-inside: avoid;
+    width: 100%;
+}
+
+.ph-masonry-1 { aspect-ratio: 3/4; }
+.ph-masonry-2 { aspect-ratio: 1/1; }
+.ph-masonry-3 { aspect-ratio: 4/5; }
+.ph-masonry-4 { aspect-ratio: 2/3; }
+.ph-masonry-5 { aspect-ratio: 1/1; }
+.ph-masonry-6 { aspect-ratio: 3/4; }
+
+/* 🌷 QUOTES - MOBILE */
+.quotes-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+}
+
+.quote-bubble {
+    background: var(--white);
+    padding: 24px 32px;
+    border-radius: 20px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    width: 100%;
+    max-width: 340px;
+    white-space: nowrap;
+}
+
+.q1, .q2, .q3 {
+    transform: none;
+}
+
+/* 🎯 CTA FINAL */
+.cta-final .container {
+    text-align: center;
+}
+
+.cta-final h2 {
+    font-size: 32px;
+    margin-bottom: 32px;
+}
+
+.cta-btn.large {
+    font-size: 18px;
+    padding: 18px 40px;
+}
+
+/* 🎬 ANIMATIONS */
+.anim-target {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.anim-target.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+
+/* ============================================
+   🖥️ DESKTOP STYLES (1024px и выше)
+   ============================================ */
+@media (min-width: 1024px) {
+    
+    .section-spacing {
+        padding: 120px 0;
+    }
+
+    .container {
+        padding: 0 40px;
+    }
+
+    /* HERO - DESKTOP */
+    .hero-container {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        padding-bottom: 0;
+    }
+
+    .hero-content {
+        flex: 1;
+        max-width: 50%;
+    }
+
+    .hero h1 { 
+        font-size: 56px; 
+    }
+    
+    .subtitle { 
+        font-size: 22px; 
+    }
+    
+    .pain-list { 
+        font-size: 18px; 
+    }
+    
+    .cta-btn { 
+        width: auto; 
+    }
+
+    /* Collage - DESKTOP (Разбросаем карточки) */
+    .collage-bg {
+        position: relative;
+        width: 45%;
+        height: 650px;
+        margin-left: 40px;
+    }
+
+    .ph-1, .ph-2, .ph-3 {
+        position: absolute;
+        width: 60%; /* Чуть уже */
+        aspect-ratio: 3/4;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border-radius: 12px;
+    }
+
+    .ph-1 { 
+        top: 0; 
+        right: 0; 
+        z-index: 1; 
+    }
+    
+    .ph-2 { 
+        top: 15%; /* Больше отступ сверху */
+        right: 30%; /* Больше отступ справа */
+        width: 55%;
+        z-index: 2; 
+    }
+    
+    .ph-3 { 
+        bottom: 5%; 
+        right: 5%; /* Больше отступ справа */
+        width: 45%;
+        z-index: 3; 
+    }
+
+   /* PROCESS - DESKTOP */
+@media (min-width: 1024px) {
+    .process-container {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr; /* Даём больше места фото */
+        gap: 100px; /* Увеличиваем расстояние между текстом и фото */
+        align-items: center;
+    }
+
+    .process-text {
+        text-align: left;
+        margin-bottom: 0;
+    }
+    
+    .process-text p {
+        font-size: 18px;
+        line-height: 1.8;
+    }
+    
+    .process-text .accent-text {
+        font-size: 22px;
+        font-family: var(--font-serif);
+        margin-top: 32px;
+    }
+
+    .process-cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto auto;
+        gap: 20px;
+        /* Центрируем карточки в своей колонке */
+        justify-content: center;
+        align-content: center;
+    }
+    
+    .ph-card-1 { 
+        grid-column: 1 / 2; 
+        grid-row: 1 / 3; 
+    }
+    
+    .ph-card-2 { 
+        grid-column: 2 / 3; 
+        grid-row: 1 / 2; 
+    }
+    
+    .ph-card-3 { 
+        grid-column: 2 / 3; 
+        grid-row: 2 / 3; 
+    }
+}
+
+    /* RESULT - DESKTOP */
+    .result h2 {
+        font-size: 48px;
+    }
+    
+    .ph-large {
+        max-width: 550px;
+    }
+
+    /* GALLERY - DESKTOP */
+    .masonry {
+        column-count: 3;
+        column-gap: 24px;
+    }
+
+    /* QUOTES - DESKTOP (Floating) */
+    .quotes-grid {
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 40px;
+        flex-wrap: nowrap;
+    }
+
+    .quote-bubble {
+        max-width: 320px;
+        padding: 32px;
+    }
+
+    .q1 { transform: translateY(-20px); }
+    .q2 { transform: translateY(20px); }
+    .q3 { transform: translateY(0px); }
+
+    /* CTA - DESKTOP */
+    .cta-final h2 {
+        font-size: 56px;
+    }
+    
+    .cta-btn.large {
+        width: auto;
+    }
+
+    /* HOVER EFFECTS - только десктоп */
+    @media (hover: hover) {
+        .placeholder:hover, .cta-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .quote-bubble:hover {
+            transform: translateY(0) scale(1.03);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    }
+}
